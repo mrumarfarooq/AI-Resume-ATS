@@ -306,9 +306,26 @@ The backend expects an `analyses` table containing at least:
 | created_at | timestamptz |
 | analysis_result | jsonb |
 
-Apply appropriate Row Level Security (RLS) policies so users can access only their own analysis records. Keep server-side credentials private and validate the authenticated user before database operations.
+Enable Row Level Security (RLS) on the analyses table. The current backend uses a server-side service role key, verifies JWT access tokens, and filters database operations by the authenticated user's ID. Keep the service role key private. Direct client access is denied by default when RLS is enabled and no policies are defined.
 
-### 7. Start the backend
+### 7. Quick start (Ubuntu / WSL)
+
+After completing the installation and environment configuration steps, start both the backend and frontend from the project root:
+
+```bash
+chmod +x start.sh
+./start.sh
+```
+
+The startup script activates the virtual environment, starts the FastAPI backend, waits for the health endpoint, and launches the Streamlit frontend.
+
+Open the application at `http://localhost:8501`.
+
+Press `Ctrl+C` to stop both services.
+
+The script requires Bash and curl. Ports 8000 and 8501 must be available.
+
+### 8. Start the backend manually
 
 From the project root:
 
@@ -318,7 +335,7 @@ uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 
 The backend initializes the NLP and embedding models during startup. Initial model loading may take additional time.
 
-### 8. Start the frontend
+### 9. Start the frontend manually
 
 Open a second terminal, activate the virtual environment, and run:
 
